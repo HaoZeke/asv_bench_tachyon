@@ -1,26 +1,22 @@
 # asv_bench_tachyon
 
-**Real ASV benchmark plugin** (same shape as [`asv_bench_memray`](https://pypi.org/project/asv-bench-memray/)): a new metric type discovered by `asv_runner`, stored in results, plotted and compared across commits.
+ASV **benchmark type** plugin (same contract as
+[asv_bench_memray](https://pypi.org/project/asv-bench-memray/)).
 
-Uses Python 3.15 **Tachyon** (`profiling.sampling`) to estimate **self-time per call** from stack samples.
+Defines `sample_*` / `Sample*` benchmarks. `asv run` stores a **number**
+(estimated exclusive time per call from Python 3.15 Tachyon samples) in results
+for history, compare, and graphs.
 
-## This is a metric plugin
-
-| | `asv_bench_tachyon` | `asv profile` / flame graphs |
-|--|--|--|
-| ASV name | `sample_*` / `Sample*` | N/A |
-| `asv run` stores a number | **yes** | no |
-| Graphs / compare / regressions | **yes** | no |
-| Discovery | package name `asv_bench*` | conf plugins / GUI |
+There is no separate CLI package. Install this into the benchmark environment
+and write `sample_*` functions.
 
 ## Install
 
 ```bash
-# into the same env ASV uses for the project (Python >= 3.15)
 pip install asv_bench_tachyon
 ```
 
-`asv.conf.json`:
+Python **>= 3.15** (needs `profiling.sampling`). Put it on the ASV matrix:
 
 ```json
 {
@@ -32,7 +28,7 @@ pip install asv_bench_tachyon
 }
 ```
 
-## Write a benchmark
+## Benchmark
 
 ```python
 class Suite:
@@ -42,29 +38,20 @@ class Suite:
             s += i * i
         return s
 
-    sample_hot_loop.sample_mode = "cpu"       # wall | cpu | gil
-    sample_hot_loop.sample_duration = 0.25    # seconds of sampling
+    sample_hot_loop.sample_mode = "cpu"     # wall | cpu | gil
+    sample_hot_loop.sample_duration = 0.25  # seconds of sampling
 ```
 
 ```bash
 asv run --bench sample_hot_loop
 ```
 
-Result unit: **seconds** (estimated exclusive time per call from sample counts × interval).
+## Discovery contract
 
-## How it works
+- Distribution name starts with `asv_bench`
+- `asv_bench_tachyon/benchmarks/*.py` exports `export_as_benchmark = [SampleTimeBenchmark]`
 
-1. A background thread samples **this process** via `profiling.sampling.sample(pid, ...)`.
-2. The main thread runs your function in a loop for `sample_duration`.
-3. Direct samples whose function name matches the benchmark are converted to time and divided by call count.
-
-Same discovery contract as memray: `export_as_benchmark = [SampleTimeBenchmark]`.
-
-## Optional CLI
-
-```bash
-asv-tachyon doctor
-```
+Same as memray. No `asv profile` GUI, no standalone CLI.
 
 ## License
 

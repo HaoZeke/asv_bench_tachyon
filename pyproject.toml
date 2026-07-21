@@ -23,11 +23,6 @@ Issues = "https://github.com/HaoZeke/asv_bench_tachyon/issues"
 
 [project.optional-dependencies]
 test = ["pytest>=8.0", "asv>=0.6.4"]
-# Optional diagnostic CLI (not the metric plugin)
-cli = ["click>=8.1", "asv>=0.6.4"]
-
-[project.scripts]
-asv-tachyon = "asv_bench_tachyon.cli:cli"
 
 [build-system]
 requires = ["hatchling", "hatch-vcs"]
