@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "project": "asv_bench_tachyon_examples",
+  "project_url": "https://github.com/HaoZeke/asv_bench_tachyon",
+  "repo": ".",
+  "branches": ["HEAD"],
+  "environment_type": "virtualenv",
+  "pythons": ["3.15"],
+  "matrix": {
+    "req": {
+      "pip+asv_bench_tachyon": [""]
+    }
+  },
+  "build_command": [],
+  "install_command": ["return-code=0 python -c pass"],
+  "uninstall_command": ["return-code=0 python -c pass"],
+  "benchmark_dir": "benchmarks",
+  "env_dir": ".asv/env",
+  "results_dir": ".asv/results",
+  "html_dir": ".asv/html"
+}
