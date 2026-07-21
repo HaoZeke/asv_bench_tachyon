@@ -1,0 +1,59 @@
+#+TITLE: asv_bench_tachyon
+#+OPTIONS: toc:nil num:nil
+
+* asv_bench_tachyon
+
+ASV *benchmark type* plugin: =sample_*= / =Sample*= metrics from Python 3.15
+Tachyon (=profiling.sampling=). Stores a single number (estimated exclusive
+seconds per call) in ASV results.
+
+* Not the web UI
+
+| Package | Role |
+|---------+------|
+| *asv* | run benchmarks, write results, =asv publish= |
+| *asv_bench_tachyon* (this package) | =sample_*= *metric plugin* |
+| *asv-tachyon* | modern *web UI* over published ASV HTML |
+| *asv_bench_memray* | =ray_*= peak-memory metric (same discovery contract) |
+
+This package does *not* serve or replace the results site. For the dashboard
+see https://github.com/HaoZeke/asv_tachyon .
+
+* Matrix install
+
+#+begin_src json
+{
+  "matrix": {
+    "req": {
+      "pip+asv_bench_tachyon": [""]
+    }
+  }
+}
+#+end_src
+
+Python >= 3.15. Must be installed *inside* each ASV environment.
+
+* Attributes
+
+| Attribute | Default | Meaning |
+|-----------+---------+---------|
+| =sample_mode= | ="wall"= | ="wall"= / ="cpu"= / ="gil"= |
+| =sample_duration= | =0.25= | seconds of sampling (≥ 0.05) |
+| =sample_interval_usec= | =1000= | sample interval in µs (≥ 100) |
+
+* Discovery contract
+
+1. Distribution name starts with =asv_bench=
+2. Package has =benchmarks/= submodules
+3. Submodule exports =export_as_benchmark = [SampleTimeBenchmark]=
+4. Function names match =sample_*= or =Sample*=
+
+* Example suite
+
+See [[file:../../examples/][examples/]] in the repo root: =sample_hot_loop= (cpu) and
+=sample_wall_sleep= (wall) plus =asv.conf.json= matrix install.
+
+* Source README
+
+The published README is =README.md= at the repo root (hand-maintained; there
+is no =readme_src.org= export step for this package).
