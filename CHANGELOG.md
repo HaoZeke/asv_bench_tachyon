@@ -1,3 +1,8 @@
+## Unreleased
+
+- Optional Tachyon flamegraph export (`sample_save_profile` / `ASV_BENCH_TACHYON_PROFILE`)
+- `python -m asv_bench_tachyon profiles publish` merges into asv-tachyon `profiles.json`
+
 # Changelog
 
 ## Unreleased

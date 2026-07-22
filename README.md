@@ -148,3 +148,29 @@ No `asv profile` GUI, no standalone CLI, no HTML UI. Metrics only.
 ## License
 
 MIT.
+
+## asv-tachyon profile integration
+
+`asv-tachyon` is a separate package (results UI). This plugin can emit Tachyon
+flamegraph HTML and publish it into the UI's optional `profiles.json` sidecar.
+
+```bash
+# save flamegraphs while collecting sample_* metrics
+ASV_BENCH_TACHYON_PROFILE=1 asv run --bench sample_
+# or per-benchmark: sample_hot.sample_save_profile = True
+
+asv publish
+python -m asv_bench_tachyon profiles publish --html-dir .asv/html
+asv-tachyon serve .asv/html --open
+```
+
+Artifacts land under `.asv/profiles/tachyon/` (override with
+`ASV_BENCH_TACHYON_PROFILE_DIR`). Publish merges keys into `profiles.json`
+and copies HTML to `html_dir/profiles/tachyon/`.
+
+| Attribute / env | Meaning |
+|-----------------|---------|
+| `sample_save_profile` | write flamegraph HTML for this benchmark |
+| `ASV_BENCH_TACHYON_PROFILE=1` | save for all sample_* in the run |
+| `ASV_BENCH_TACHYON_PROFILE_DIR` | override output directory |
+
